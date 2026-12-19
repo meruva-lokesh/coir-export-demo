@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --color-ink: #0f172a;
+  --color-accent: #0b6b4c;
+  --color-accent-dark: #063a29;
+  --color-brand-50: #eef7f2;
+  --color-brand-100: #d3eadc;
+  --color-brand-600: #12805c;
+  --color-brand-700: #0b6b4c;
+  --color-brand-800: #0a4a35;
+  --color-brand-900: #063a29;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-surface: #f8fafc;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-[17px] leading-relaxed text-ink;
+    caret-color: var(--color-accent);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-[-0.02em] text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Scroll reveal: Reveal.tsx adds .is-visible when the element enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* The one authored moment: the hero photo wipes open from the bottom while the headline lands. */
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-photo {
+  animation: wipe-up 1.3s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both;
+}
+.hero-copy > * {
+  animation: land 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-photo,
+  .hero-copy > * {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center rounded-full justify-center gap-2 px-6 text-[15px] font-semibold transition-colors duration-200;
+}
+@utility btn-accent {
+  @apply btn bg-accent text-white hover:bg-accent-dark;
+}
+@utility btn-line {
+  @apply btn border border-slate-300 bg-white text-ink hover:border-ink;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
+}
+@utility container-x {
+  @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
+}
